@@ -10,11 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AliranRouteImport } from './routes/aliran'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as KeputusanRouteImport } from './routes/keputusan'
+import { Route as LaporanRouteImport } from './routes/laporan'
 import { Route as MulaRouteImport } from './routes/mula'
+import { Route as PathyRouteImport } from './routes/pathy'
+import { Route as PersonalitiRouteImport } from './routes/personaliti'
+import { Route as TentangRouteImport } from './routes/tentang'
+import { Route as UjianAkademikRouteImport } from './routes/ujian.akademik'
+import { Route as UjianMinatRouteImport } from './routes/ujian.minat'
+import { Route as UjianPersonalitiRouteImport } from './routes/ujian.personaliti'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AliranRoute = AliranRouteImport.update({
+  id: '/aliran',
+  path: '/aliran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeputusanRoute = KeputusanRouteImport.update({
+  id: '/keputusan',
+  path: '/keputusan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaporanRoute = LaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MulaRoute = MulaRouteImport.update({
@@ -22,31 +52,138 @@ const MulaRoute = MulaRouteImport.update({
   path: '/mula',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PathyRoute = PathyRouteImport.update({
+  id: '/pathy',
+  path: '/pathy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalitiRoute = PersonalitiRouteImport.update({
+  id: '/personaliti',
+  path: '/personaliti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UjianAkademikRoute = UjianAkademikRouteImport.update({
+  id: '/ujian/akademik',
+  path: '/ujian/akademik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UjianMinatRoute = UjianMinatRouteImport.update({
+  id: '/ujian/minat',
+  path: '/ujian/minat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UjianPersonalitiRoute = UjianPersonalitiRouteImport.update({
+  id: '/ujian/personaliti',
+  path: '/ujian/personaliti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aliran': typeof AliranRoute
+  '/demo': typeof DemoRoute
+  '/keputusan': typeof KeputusanRoute
+  '/laporan': typeof LaporanRoute
   '/mula': typeof MulaRoute
+  '/pathy': typeof PathyRoute
+  '/personaliti': typeof PersonalitiRoute
+  '/tentang': typeof TentangRoute
+  '/ujian/akademik': typeof UjianAkademikRoute
+  '/ujian/minat': typeof UjianMinatRoute
+  '/ujian/personaliti': typeof UjianPersonalitiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aliran': typeof AliranRoute
+  '/demo': typeof DemoRoute
+  '/keputusan': typeof KeputusanRoute
+  '/laporan': typeof LaporanRoute
   '/mula': typeof MulaRoute
+  '/pathy': typeof PathyRoute
+  '/personaliti': typeof PersonalitiRoute
+  '/tentang': typeof TentangRoute
+  '/ujian/akademik': typeof UjianAkademikRoute
+  '/ujian/minat': typeof UjianMinatRoute
+  '/ujian/personaliti': typeof UjianPersonalitiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aliran': typeof AliranRoute
+  '/demo': typeof DemoRoute
+  '/keputusan': typeof KeputusanRoute
+  '/laporan': typeof LaporanRoute
   '/mula': typeof MulaRoute
+  '/pathy': typeof PathyRoute
+  '/personaliti': typeof PersonalitiRoute
+  '/tentang': typeof TentangRoute
+  '/ujian/akademik': typeof UjianAkademikRoute
+  '/ujian/minat': typeof UjianMinatRoute
+  '/ujian/personaliti': typeof UjianPersonalitiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mula'
+  fullPaths:
+    | '/'
+    | '/aliran'
+    | '/demo'
+    | '/keputusan'
+    | '/laporan'
+    | '/mula'
+    | '/pathy'
+    | '/personaliti'
+    | '/tentang'
+    | '/ujian/akademik'
+    | '/ujian/minat'
+    | '/ujian/personaliti'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mula'
-  id: '__root__' | '/' | '/mula'
+  to:
+    | '/'
+    | '/aliran'
+    | '/demo'
+    | '/keputusan'
+    | '/laporan'
+    | '/mula'
+    | '/pathy'
+    | '/personaliti'
+    | '/tentang'
+    | '/ujian/akademik'
+    | '/ujian/minat'
+    | '/ujian/personaliti'
+  id:
+    | '__root__'
+    | '/'
+    | '/aliran'
+    | '/demo'
+    | '/keputusan'
+    | '/laporan'
+    | '/mula'
+    | '/pathy'
+    | '/personaliti'
+    | '/tentang'
+    | '/ujian/akademik'
+    | '/ujian/minat'
+    | '/ujian/personaliti'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AliranRoute: typeof AliranRoute
+  DemoRoute: typeof DemoRoute
+  KeputusanRoute: typeof KeputusanRoute
+  LaporanRoute: typeof LaporanRoute
   MulaRoute: typeof MulaRoute
+  PathyRoute: typeof PathyRoute
+  PersonalitiRoute: typeof PersonalitiRoute
+  TentangRoute: typeof TentangRoute
+  UjianAkademikRoute: typeof UjianAkademikRoute
+  UjianMinatRoute: typeof UjianMinatRoute
+  UjianPersonalitiRoute: typeof UjianPersonalitiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +195,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aliran': {
+      id: '/aliran'
+      path: '/aliran'
+      fullPath: '/aliran'
+      preLoaderRoute: typeof AliranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keputusan': {
+      id: '/keputusan'
+      path: '/keputusan'
+      fullPath: '/keputusan'
+      preLoaderRoute: typeof KeputusanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laporan': {
+      id: '/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof LaporanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mula': {
       id: '/mula'
       path: '/mula'
@@ -65,12 +230,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MulaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pathy': {
+      id: '/pathy'
+      path: '/pathy'
+      fullPath: '/pathy'
+      preLoaderRoute: typeof PathyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personaliti': {
+      id: '/personaliti'
+      path: '/personaliti'
+      fullPath: '/personaliti'
+      preLoaderRoute: typeof PersonalitiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ujian/akademik': {
+      id: '/ujian/akademik'
+      path: '/ujian/akademik'
+      fullPath: '/ujian/akademik'
+      preLoaderRoute: typeof UjianAkademikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ujian/minat': {
+      id: '/ujian/minat'
+      path: '/ujian/minat'
+      fullPath: '/ujian/minat'
+      preLoaderRoute: typeof UjianMinatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ujian/personaliti': {
+      id: '/ujian/personaliti'
+      path: '/ujian/personaliti'
+      fullPath: '/ujian/personaliti'
+      preLoaderRoute: typeof UjianPersonalitiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AliranRoute: AliranRoute,
+  DemoRoute: DemoRoute,
+  KeputusanRoute: KeputusanRoute,
+  LaporanRoute: LaporanRoute,
   MulaRoute: MulaRoute,
+  PathyRoute: PathyRoute,
+  PersonalitiRoute: PersonalitiRoute,
+  TentangRoute: TentangRoute,
+  UjianAkademikRoute: UjianAkademikRoute,
+  UjianMinatRoute: UjianMinatRoute,
+  UjianPersonalitiRoute: UjianPersonalitiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

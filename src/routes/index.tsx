@@ -32,8 +32,8 @@ function HeroStage() {
       <div className="absolute left-[8%] top-[6%] size-16 animate-spin-slow rounded-3xl border-4 border-dashed border-secondary/50" />
       <Character code="INFJ" className="absolute bottom-[14%] left-[2%] h-[52%] [--tilt:-4deg] animate-float-slow" />
       <Character code="ESTJ" className="absolute bottom-[14%] right-[1%] h-[52%] [--tilt:4deg] animate-float-slow [animation-delay:-3s]" />
-      <Character code="INTP" className="absolute bottom-[9%] left-[19%] h-[64%] animate-float [animation-delay:-2s]" />
-      <Character code="ISFP" className="absolute bottom-[9%] right-[17%] h-[64%] animate-float [animation-delay:-4s]" />
+      <Character code="INTP" className="absolute bottom-[9%] left-[15%] h-[64%] animate-float [animation-delay:-2s]" />
+      <Character code="ISFP" className="absolute bottom-[9%] right-[13%] h-[64%] animate-float [animation-delay:-4s]" />
       <Character code="ENFP" alt={tr("Watak personaliti PathIQ", "PathIQ personality characters")} className="absolute bottom-[3%] left-1/2 h-[80%] -translate-x-1/2 drop-shadow-xl" />
       <div className="absolute left-0 top-[18%] animate-float rounded-2xl bg-card px-3 py-2 text-xs font-extrabold text-diplomat shadow-pop [animation-delay:-1s]">
         <Heart className="mr-1 inline size-3.5" />

@@ -163,3 +163,13 @@ export function recommend(
     })
     .sort((a, b) => b.score - a.score);
 }
+
+/** Returns the mark, null when left blank (skipped), or "invalid". */
+export function parseMark(raw: string): number | null | "invalid" {
+  const t = raw.trim();
+  if (t === "") return null;
+  if (!/^\d{1,3}$/.test(t)) return "invalid";
+  const n = Number(t);
+  return n >= 0 && n <= 100 ? n : "invalid";
+}
+

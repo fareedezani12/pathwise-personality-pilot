@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## PathIQ project rules
+
+- All interface text is bilingual `[Malay, English]` tuples read through `useLang()` (`src/lib/i18n.ts`); never hardcode single-language UI strings. Why: the language toggle must cover every screen.
+- Questionnaires, personalities, pathways and their scoring rules live as data in `src/data/`; scoring is pure functions in `src/lib/scoring.ts` covered by `src/test/scoring.test.ts`. Why: the recommendation model must stay configurable and testable without touching UI.
+- Session state (answers, marks, chat, cached analysis) lives only in the `src/lib/store.ts` external store persisted to localStorage; there is no backend database or account. Why: anonymous exhibition use and minimal data from minors.
+- AI calls go through server functions in `src/lib/ai.functions.ts`, which return `{ ok: false }` on failure so the client falls back to the rule-based engine in `src/lib/analysis.ts` and labels the result as rule-based. Why: the app must work, honestly labelled, when AI is unavailable.
+- The AI only explains the deterministic recommendation results it is given; it never ranks or scores pathways. Why: scores must stay transparent and reproducible.
+- Character art is generated SVG in `src/assets/characters/<code>.svg`, rendered only via `src/components/Character.tsx`. Why: one reusable local asset set, no emojis or remote images.
+- Charts that appear on the printable report use the `fixedWidth` prop of `src/components/Charts.tsx`. Why: responsive charts mis-size when the page is printed.
